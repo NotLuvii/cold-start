@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Start: when to go out and clear the car</title>
+<meta name="description" content="Tells you how much frost, snow or ice will be on your car in the morning, how long it takes to clear, and when to head out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 7h18l5 18H2z' fill='%2312304f'/%3E%3Cpath d='M9 9h14l1 5c-5 4-11-2-17 3z' fill='%23eaf6ff'/%3E%3C/svg%3E">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header><h1>Cold Start</h1><form id="where"><label for="place">Where’s the car?</label><input id="place" type="search" autocomplete="off" placeholder="Town or city" role="combobox" aria-expanded="false" aria-controls="spots"><ul id="spots" role="listbox" hidden></ul></form></header>
+<main>
+  <section id="glass"><canvas id="screen" aria-hidden="true"></canvas></section>
+  <section id="answer"><div id="words" aria-live="polite"><h2 id="big">Checking the forecast</h2><p id="more"></p></div><ul id="jobs"></ul></section>
+  <form id="plan" aria-label="Your morning"><div><label for="leave">I leave at</label><input id="leave" type="time" value="07:30" required></div><div><label for="parked">Parked the evening before at</label><input id="parked" type="time" value="18:00" required></div><div><label for="spot">Parked</label><select id="spot"><option value="open">in the open</option><option value="carport">under a carport</option><option value="garage">in a garage</option></select></div><label class="tick"><input id="heater" type="checkbox" checked> It has a block heater</label><label class="tick"><input id="remote" type="checkbox"> It has remote start</label></form>
+  <section id="night"><h2 id="nighthead">While you sleep</h2><div id="chart"></div><p id="read" aria-live="off"></p></section>
+  <section id="week"><h2>The mornings ahead</h2><div id="days"></div></section>
+</main>
+<footer><p>Weather by <a href="https://open-meteo.com/">Open-Meteo</a>. It’s a forecast, so look out of the window too. <a href="https://github.com/NotLuvii/cold-start">How it works</a></p></footer>
+</body>
+</html>
